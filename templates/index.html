@@ -1,0 +1,914 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Decor AI Studio</title>
+    <meta name="description" content="Create stunning decorative images for social media and client quotes using AI">
+    
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://decoraistudio.com/">
+    <meta property="og:title" content="Decor AI Studio">
+    <meta property="og:description" content="Create stunning decorative images for social media and client quotes using AI">
+    <meta property="og:image" content="/static/images/og-image.jpg">
+    
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:url" content="https://decoraistudio.com/">
+    <meta property="twitter:title" content="Decor AI Studio">
+    <meta property="twitter:description" content="Create stunning decorative images for social media and client quotes using AI">
+    <meta property="twitter:image" content="/static/images/og-image.jpg">
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: {
+                            50: '#f5f3ff',
+                            100: '#ede9fe',
+                            200: '#ddd6fe',
+                            300: '#c4b5fd',
+                            400: '#a78bfa',
+                            500: '#8b5cf6',
+                            600: '#7c3aed',
+                            700: '#6d28d9',
+                            800: '#5b21b6',
+                            900: '#4c1d95',
+                        },
+                        secondary: {
+                            50: '#fdf2f8',
+                            100: '#fce7f3',
+                            200: '#fbcfe8',
+                            300: '#f9a8d4',
+                            400: '#f472b6',
+                            500: '#ec4899',
+                            600: '#db2777',
+                            700: '#be185d',
+                            800: '#9d174d',
+                            900: '#831843',
+                        },
+                    },
+                    boxShadow: {
+                        'neon': '0 0 5px theme("colors.purple.500"), 0 0 20px theme("colors.purple.500")',
+                        'neon-lg': '0 0 10px theme("colors.purple.500"), 0 0 30px theme("colors.purple.500")',
+                    },
+                    animation: {
+                        'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                    },
+                },
+            },
+            darkMode: 'class',
+        }
+    </script>
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="/static/css/styles.css">
+</head>
+<body class="min-h-screen bg-gradient-to-br from-gray-900 to-gray-800 text-white font-sans antialiased">
+    <div class="container mx-auto px-4 py-8">
+        <!-- Header -->
+        <header class="mb-8">
+            <div class="flex justify-between items-center">
+                <h1 class="text-4xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-purple-400 to-pink-600">
+                    Decor AI Studio
+                </h1>
+                <button id="theme-toggle" class="p-2 rounded-full bg-gray-700 hover:bg-gray-600 transition-colors">
+                    <svg id="light-icon" xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+                    </svg>
+                    <svg id="dark-icon" xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+                    </svg>
+                </button>
+            </div>
+            <p class="text-gray-400 mt-2">
+                Create stunning decorative images for social media and client quotes
+            </p>
+        </header>
+
+        <!-- Main Content -->
+        <main class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+            <!-- Left Column: Input Controls -->
+            <div class="space-y-6">
+                <!-- Mode Selector -->
+                <div class="bg-gray-800 bg-opacity-50 backdrop-filter backdrop-blur-lg rounded-xl p-6 border border-gray-700 shadow-lg">
+                    <h2 class="text-xl font-semibold mb-4 text-purple-300">Generation Mode</h2>
+                    <div class="flex space-x-4">
+                        <button 
+                            id="text-to-image-btn" 
+                            class="bg-purple-600 text-white px-4 py-2 rounded-lg transition-colors flex-1"
+                        >
+                            Text to Image
+                        </button>
+                        <button 
+                            id="image-to-image-btn" 
+                            class="bg-gray-700 text-gray-300 hover:bg-gray-600 px-4 py-2 rounded-lg transition-colors flex-1"
+                        >
+                            Image to Image
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Prompt Input -->
+                <div class="bg-gray-800 bg-opacity-50 backdrop-filter backdrop-blur-lg rounded-xl p-6 border border-gray-700 shadow-lg">
+                    <div class="flex justify-between items-center mb-4">
+                        <h2 class="text-xl font-semibold text-purple-300">Prompt</h2>
+                        <button 
+                            id="enhance-prompt-btn" 
+                            class="px-3 py-1 bg-purple-600 hover:bg-purple-700 rounded-lg text-sm flex items-center space-x-1 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+                            disabled
+                        >
+                            <svg id="enhance-loading" class="animate-spin h-4 w-4 text-white hidden" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                                <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                                <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                            </svg>
+                            <svg id="enhance-icon" xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
+                            </svg>
+                            <span id="enhance-text">Enhance with AI</span>
+                        </button>
+                    </div>
+                    
+                    <!-- Positive Prompt -->
+                    <div class="mb-4">
+                        <label class="block text-sm font-medium text-gray-400 mb-1">Positive Prompt</label>
+                        <textarea 
+                            id="prompt-input" 
+                            placeholder="Describe the decoration image you want to generate (e.g., 'bohemian baby shower, golden accents')"
+                            class="w-full h-24 bg-gray-700 border border-gray-600 rounded-lg px-3 py-2 text-white focus:outline-none focus:ring-2 focus:ring-purple-500 placeholder-gray-500"
+                        ></textarea>
+                        <div class="flex justify-between mt-1">
+                            <p class="text-xs text-gray-500">Be specific about style, colors, lighting, and quality</p>
+                            <p id="prompt-chars" class="text-xs text-gray-500">0 chars</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Negative Prompt -->
+                    <div>
+                        <div class="flex justify-between items-center mb-1">
+                            <label class="block text-sm font-medium text-gray-400">Negative Prompt</label>
+                            <button 
+                                id="reset-negative-btn" 
+                                class="text-xs text-gray-500 hover:text-gray-300 transition-colors"
+                            >
+                                Reset to default
+                            </button>
+                        </div>
+                        <textarea 
+                            id="negative-prompt-input" 
+                            placeholder="Elements to avoid in the image (e.g., 'blurry, low quality, distorted')"
+                            class="w-full h-16 bg-gray-700 border border-gray-600 rounded-lg px-3 py-2 text-white focus:outline-none focus:ring-2 focus:ring-purple-500 placeholder-gray-500"
+                        >blurry, low quality, distorted</textarea>
+                        <p class="text-xs text-gray-500 mt-1">Specify what you don't want in the image</p>
+                    </div>
+                    
+                    <!-- Sample Prompts -->
+                    <div class="mt-4">
+                        <div class="flex justify-between items-center mb-2">
+                            <label class="block text-sm font-medium text-gray-400">Sample Prompts</label>
+                            <button 
+                                id="toggle-samples-btn" 
+                                class="text-xs text-purple-400 hover:text-purple-300 transition-colors flex items-center"
+                            >
+                                Show samples
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-3 w-3 ml-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                                </svg>
+                            </button>
+                        </div>
+                        <div id="sample-prompts" class="grid grid-cols-1 gap-2 mt-2 hidden">
+                            <!-- Sample prompts will be added here via JavaScript -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Image Upload (for image-to-image mode) -->
+                <div id="image-upload-container" class="bg-gray-800 bg-opacity-50 backdrop-filter backdrop-blur-lg rounded-xl p-6 border border-gray-700 shadow-lg hidden">
+                    <h2 class="text-xl font-semibold mb-4 text-purple-300">Upload Image</h2>
+                    <div 
+                        id="drop-area" 
+                        class="border-2 border-dashed border-gray-600 rounded-lg p-4 text-center cursor-pointer hover:border-purple-400 transition-colors"
+                    >
+                        <input 
+                            type="file" 
+                            id="file-input" 
+                            accept="image/*" 
+                            class="hidden"
+                        >
+                        <div id="upload-placeholder">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-12 w-12 mx-auto text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                            </svg>
+                            <p class="mt-2 text-gray-400">Drag and drop an image here, or click to select</p>
+                        </div>
+                        <div id="image-preview-container" class="relative hidden">
+                            <img id="uploaded-image-preview" alt="Uploaded image" class="max-h-48 mx-auto rounded">
+                            <button 
+                                id="remove-image-btn" 
+                                class="absolute top-2 right-2 bg-red-500 rounded-full p-1 hover:bg-red-600 transition-colors"
+                            >
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                    <div id="strength-container" class="mt-4">
+                        <label class="block text-sm font-medium text-gray-400 mb-1">Transformation Strength</label>
+                        <div class="flex items-center space-x-2">
+                            <input 
+                                type="range" 
+                                id="strength-slider" 
+                                min="0.1" 
+                                max="0.9" 
+                                step="0.1" 
+                                value="0.8"
+                                class="w-full h-2 bg-gray-700 rounded-lg appearance-none cursor-pointer"
+                            >
+                            <span id="strength-value" class="text-gray-300 w-10 text-right">0.8</span>
+                        </div>
+                        <p class="text-xs text-gray-500 mt-1">Higher values = more transformation</p>
+                    </div>
+                </div>
+
+                <!-- Generation Parameters -->
+                <div class="bg-gray-800 bg-opacity-50 backdrop-filter backdrop-blur-lg rounded-xl p-6 border border-gray-700 shadow-lg">
+                    <h2 class="text-xl font-semibold mb-4 text-purple-300">Parameters</h2>
+                    
+                    <!-- Output Type -->
+                    <div class="mb-4">
+                        <label class="block text-sm font-medium text-gray-400 mb-1">Output Type</label>
+                        <select 
+                            id="output-type" 
+                            class="w-full bg-gray-700 border border-gray-600 rounded-lg px-3 py-2 text-white focus:outline-none focus:ring-2 focus:ring-purple-500"
+                        >
+                            <option value="instagram_square">Instagram Square (1080×1080)</option>
+                            <option value="instagram_vertical">Instagram Vertical (1080×1350)</option>
+                            <option value="pinterest">Pinterest (1000×1500)</option>
+                            <option value="twitter">Twitter/X (1200×675)</option>
+                        </select>
+                    </div>
+                    
+                    <!-- Steps -->
+                    <div class="mb-4">
+                        <div class="flex justify-between">
+                            <label id="steps-label" class="block text-sm font-medium text-gray-400 mb-1">Steps: 30</label>
+                            <span class="text-xs text-gray-500">20-30 recommended</span>
+                        </div>
+                        <input 
+                            type="range" 
+                            id="steps-slider" 
+                            min="10" 
+                            max="50" 
+                            value="30"
+                            class="w-full h-2 bg-gray-700 rounded-lg appearance-none cursor-pointer"
+                        >
+                    </div>
+                    
+                    <!-- Guidance Scale -->
+                    <div class="mb-4">
+                        <div class="flex justify-between">
+                            <label id="guidance-scale-label" class="block text-sm font-medium text-gray-400 mb-1">Guidance Scale: 7.5</label>
+                            <span class="text-xs text-gray-500">7.5-10 recommended</span>
+                        </div>
+                        <input 
+                            type="range" 
+                            id="guidance-scale-slider" 
+                            min="1" 
+                            max="20" 
+                            step="0.5" 
+                            value="7.5"
+                            class="w-full h-2 bg-gray-700 rounded-lg appearance-none cursor-pointer"
+                        >
+                    </div>
+                    
+                    <!-- Seed -->
+                    <div class="mb-4">
+                        <label class="block text-sm font-medium text-gray-400 mb-1">Seed (for reproducibility)</label>
+                        <div class="flex space-x-2">
+                            <input 
+                                type="number" 
+                                id="seed-input" 
+                                value="42"
+                                class="w-full bg-gray-700 border border-gray-600 rounded-lg px-3 py-2 text-white focus:outline-none focus:ring-2 focus:ring-purple-500"
+                                min="0"
+                                step="1"
+                            >
+                            <button 
+                                id="random-seed-btn" 
+                                class="bg-gray-700 hover:bg-gray-600 px-3 py-2 rounded-lg transition-colors"
+                                title="Generate random seed"
+                            >
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Generate Button -->
+                    <button 
+                        id="generate-btn" 
+                        class="w-full bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 text-white font-bold py-3 px-4 rounded-lg transition-colors flex items-center justify-center space-x-2 disabled:opacity-50 disabled:cursor-not-allowed"
+                        disabled
+                    >
+                        <svg id="generate-loading" class="animate-spin -ml-1 mr-2 h-5 w-5 text-white hidden" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                            <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                            <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                        </svg>
+                        <span id="generate-text">Generate Image</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Right Column: Preview -->
+            <div>
+                <div class="bg-gray-800 bg-opacity-50 backdrop-filter backdrop-blur-lg rounded-xl p-6 border border-gray-700 shadow-lg h-full flex flex-col">
+                    <h2 class="text-xl font-semibold mb-4 text-purple-300">Preview</h2>
+                    
+                    <!-- Image Preview Area -->
+                    <div id="preview-container" class="flex-grow flex flex-col items-center justify-center">
+                        <!-- Loading State -->
+                        <div id="loading-state" class="text-center hidden">
+                            <div class="w-32 h-32 mx-auto mb-4 relative">
+                                <svg class="animate-spin w-full h-full text-purple-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                                    <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                                    <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                                </svg>
+                                <div class="absolute inset-0 flex items-center justify-center">
+                                    <div id="generation-progress" class="text-white text-sm font-medium">0%</div>
+                                </div>
+                            </div>
+                            <p class="text-gray-300 text-lg font-medium">Generating Image</p>
+                            <p class="text-gray-500 text-sm mt-2">This may take 15-30 seconds on RTX 2050</p>
+                        </div>
+                        
+                        <!-- Empty State -->
+                        <div id="empty-state" class="text-center">
+                            <div class="w-32 h-32 mx-auto mb-4 rounded-lg border-2 border-dashed border-gray-600 flex items-center justify-center">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-12 w-12 text-gray-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                                </svg>
+                            </div>
+                            <p class="text-gray-400">Enter a prompt and click Generate</p>
+                        </div>
+                        
+                        <!-- Generated Image -->
+                        <div id="image-preview" class="w-full hidden">
+                            <!-- Social Media Preview Frames -->
+                            <div id="preview-frames" class="relative max-w-md mx-auto">
+                                <!-- Instagram Frame (Square) -->
+                                <div id="instagram-square-frame" class="instagram-frame">
+                                    <div class="bg-gradient-to-tr from-purple-600 via-pink-500 to-orange-400 p-1 rounded-xl">
+                                        <div class="bg-white dark:bg-gray-900 p-1 rounded-lg">
+                                            <div class="flex items-center p-2">
+                                                <div class="w-8 h-8 rounded-full bg-gradient-to-tr from-yellow-400 to-purple-600"></div>
+                                                <div class="ml-2">
+                                                    <div class="text-sm font-semibold text-gray-900 dark:text-white">decor_ai_studio</div>
+                                                </div>
+                                            </div>
+                                            <img id="generated-image" alt="Generated image" class="w-full aspect-square object-cover" />
+                                            <div class="p-2">
+                                                <div class="flex space-x-4">
+                                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-gray-900 dark:text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+                                                    </svg>
+                                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-gray-900 dark:text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
+                                                    </svg>
+                                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-gray-900 dark:text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z" />
+                                                    </svg>
+                                                </div>
+                                                <div class="mt-2 text-sm text-gray-900 dark:text-white truncate">
+                                                    <span class="font-semibold">decor_ai_studio</span> <span id="truncated-prompt"></span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <!-- Instagram Vertical -->
+                                <div id="instagram-vertical-frame" class="instagram-frame hidden">
+                                    <!-- Similar structure to square but with different aspect ratio -->
+                                </div>
+                                
+                                <!-- Pinterest Frame -->
+                                <div id="pinterest-frame" class="pinterest-frame hidden">
+                                    <!-- Pinterest frame structure -->
+                                </div>
+                                
+                                <!-- Twitter Frame -->
+                                <div id="twitter-frame" class="twitter-frame hidden">
+                                    <!-- Twitter frame structure -->
+                                </div>
+                            </div>
+                            
+                            <!-- Action Buttons -->
+                            <div class="flex justify-center space-x-4 mt-6">
+                                <button id="download-btn" class="flex items-center space-x-2 bg-gray-700 hover:bg-gray-600 text-white px-4 py-2 rounded-lg transition-colors">
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+                                    </svg>
+                                    <span>Download</span>
+                                </button>
+                                <button id="quote-btn" class="flex items-center space-x-2 bg-gray-700 hover:bg-gray-600 text-white px-4 py-2 rounded-lg transition-colors">
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                                    </svg>
+                                    <span>Generate Quote</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="mt-12 text-center text-gray-500 text-sm">
+            <p>Decor AI Studio &copy; 2023 - Powered by FastAPI and Stable Diffusion</p>
+        </footer>
+    </div>
+
+    <!-- JavaScript -->
+    <script src="/static/js/app.js"></script>
+</body>
+</html>
+                                <p id="truncated-prompt" class="text-sm text-gray-400 truncate"></p>
+                                <p id="generation-time" class="text-xs text-gray-500 mt-1"></p>
+                            </div>
+                            <div class="flex space-x-2">
+                                <button 
+                                    id="download-btn" class="flex items-center space-x-2 bg-gray-700 hover:bg-gray-600 text-white px-4 py-2 rounded-lg transition-colors">
+                                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+                                        </svg>
+                                        <span>Download</span>
+                                    </button>
+                                    <button id="quote-btn" class="flex items-center space-x-2 bg-gray-700 hover:bg-gray-600 text-white px-4 py-2 rounded-lg transition-colors">
+                                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                                        </svg>
+                                        <span>Generate Quote</span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="mt-12 text-center text-gray-500 text-sm">
+            <p>Decor AI Studio &copy; 2023 - Powered by FastAPI and Stable Diffusion</p>
+        </footer>
+    </div>
+
+    <!-- JavaScript -->
+    <script src="/static/js/app.js"></script>
+</body>
+</html>
+                                <p id="truncated-prompt" class="text-sm text-gray-400 truncate"></p>
+                                <p id="generation-time" class="text-xs text-gray-500 mt-1"></p>
+                            </div>
+                            <div class="flex space-x-2">
+                                <button 
+                                    id="download-btn" class="flex items-center space-x-2 bg-gray-700 hover:bg-gray-600 text-white px-4 py-2 rounded-lg transition-colors">
+                                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+                                        </svg>
+                                        <span>Download</span>
+                                    </button>
+                                    <button id="quote-btn" class="flex items-center space-x-2 bg-gray-700 hover:bg-gray-600 text-white px-4 py-2 rounded-lg transition-colors">
+                                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                                        </svg>
+                                        <span>Generate Quote</span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="mt-12 text-center text-gray-500 text-sm">
+            <p>Decor AI Studio &copy; 2023 - Powered by FastAPI and Stable Diffusion</p>
+        </footer>
+    </div>
+
+    <!-- JavaScript -->
+    <script src="/static/js/app.js"></script>
+</body>
+</html>
+                                <p id="truncated-prompt" class="text-sm text-gray-400 truncate"></p>
+                                <p id="generation-time" class="text-xs text-gray-500 mt-1"></p>
+                            </div>
+                            <div class="flex space-x-2">
+                                <button 
+                                    id="download-btn" class="flex items-center space-x-2 bg-gray-700 hover:bg-gray-600 text-white px-4 py-2 rounded-lg transition-colors">
+                                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+                                        </svg>
+                                        <span>Download</span>
+                                    </button>
+                                    <button id="quote-btn" class="flex items-center space-x-2 bg-gray-700 hover:bg-gray-600 text-white px-4 py-2 rounded-lg transition-colors">
+                                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                                        </svg>
+                                        <span>Generate Quote</span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="mt-12 text-center text-gray-500 text-sm">
+            <p>Decor AI Studio &copy; 2023 - Powered by FastAPI and Stable Diffusion</p>
+        </footer>
+    </div>
+
+    <!-- JavaScript -->
+    <script src="/static/js/app.js"></script>
+</body>
+</html>
+                                <p id="truncated-prompt" class="text-sm text-gray-400 truncate"></p>
+                                <p id="generation-time" class="text-xs text-gray-500 mt-1"></p>
+                            </div>
+                            <div class="flex space-x-2">
+                                <button 
+                                    id="download-btn" class="flex items-center space-x-2 bg-gray-700 hover:bg-gray-600 text-white px-4 py-2 rounded-lg transition-colors">
+                                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+                                        </svg>
+                                        <span>Download</span>
+                                    </button>
+                                    <button id="quote-btn" class="flex items-center space-x-2 bg-gray-700 hover:bg-gray-600 text-white px-4 py-2 rounded-lg transition-colors">
+                                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                                        </svg>
+                                        <span>Generate Quote</span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="mt-12 text-center text-gray-500 text-sm">
+            <p>Decor AI Studio &copy; 2023 - Powered by FastAPI and Stable Diffusion</p>
+        </footer>
+    </div>
+
+    <!-- JavaScript -->
+    <script src="/static/js/app.js"></script>
+</body>
+</html>
+                                <p id="truncated-prompt" class="text-sm text-gray-400 truncate"></p>
+                                <p id="generation-time" class="text-xs text-gray-500 mt-1"></p>
+                            </div>
+                            <div class="flex space-x-2">
+                                <button 
+                                    id="download-btn" class="flex items-center space-x-2 bg-gray-700 hover:bg-gray-600 text-white px-4 py-2 rounded-lg transition-colors">
+                                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+                                        </svg>
+                                        <span>Download</span>
+                                    </button>
+                                    <button id="quote-btn" class="flex items-center space-x-2 bg-gray-700 hover:bg-gray-600 text-white px-4 py-2 rounded-lg transition-colors">
+                                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                                        </svg>
+                                        <span>Generate Quote</span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="mt-12 text-center text-gray-500 text-sm">
+            <p>Decor AI Studio &copy; 2023 - Powered by FastAPI and Stable Diffusion</p>
+        </footer>
+    </div>
+
+    <!-- JavaScript -->
+    <script src="/static/js/app.js"></script>
+</body>
+</html>
+                                <p id="truncated-prompt" class="text-sm text-gray-400 truncate"></p>
+                                <p id="generation-time" class="text-xs text-gray-500 mt-1"></p>
+                            </div>
+                            <div class="flex space-x-2">
+                                <button 
+                                    id="download-btn" class="flex items-center space-x-2 bg-gray-700 hover:bg-gray-600 text-white px-4 py-2 rounded-lg transition-colors">
+                                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+                                        </svg>
+                                        <span>Download</span>
+                                    </button>
+                                    <button id="quote-btn" class="flex items-center space-x-2 bg-gray-700 hover:bg-gray-600 text-white px-4 py-2 rounded-lg transition-colors">
+                                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                                        </svg>
+                                        <span>Generate Quote</span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="mt-12 text-center text-gray-500 text-sm">
+            <p>Decor AI Studio &copy; 2023 - Powered by FastAPI and Stable Diffusion</p>
+        </footer>
+    </div>
+
+    <!-- JavaScript -->
+    <script src="/static/js/app.js"></script>
+</body>
+</html>
+                                <p id="truncated-prompt" class="text-sm text-gray-400 truncate"></p>
+                                <p id="generation-time" class="text-xs text-gray-500 mt-1"></p>
+                            </div>
+                            <div class="flex space-x-2">
+                                <button 
+                                    id="download-btn" class="flex items-center space-x-2 bg-gray-700 hover:bg-gray-600 text-white px-4 py-2 rounded-lg transition-colors">
+                                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+                                        </svg>
+                                        <span>Download</span>
+                                    </button>
+                                    <button id="quote-btn" class="flex items-center space-x-2 bg-gray-700 hover:bg-gray-600 text-white px-4 py-2 rounded-lg transition-colors">
+                                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                                        </svg>
+                                        <span>Generate Quote</span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="mt-12 text-center text-gray-500 text-sm">
+            <p>Decor AI Studio &copy; 2023 - Powered by FastAPI and Stable Diffusion</p>
+        </footer>
+    </div>
+
+    <!-- JavaScript -->
+    <script src="/static/js/app.js"></script>
+</body>
+</html>
+                                <p id="truncated-prompt" class="text-sm text-gray-400 truncate"></p>
+                                <p id="generation-time" class="text-xs text-gray-500 mt-1"></p>
+                            </div>
+                            <div class="flex space-x-2">
+                                <button 
+                                    id="download-btn" class="flex items-center space-x-2 bg-gray-700 hover:bg-gray-600 text-white px-4 py-2 rounded-lg transition-colors">
+                                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+                                        </svg>
+                                        <span>Download</span>
+                                    </button>
+                                    <button id="quote-btn" class="flex items-center space-x-2 bg-gray-700 hover:bg-gray-600 text-white px-4 py-2 rounded-lg transition-colors">
+                                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                                        </svg>
+                                        <span>Generate Quote</span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="mt-12 text-center text-gray-500 text-sm">
+            <p>Decor AI Studio &copy; 2023 - Powered by FastAPI and Stable Diffusion</p>
+        </footer>
+    </div>
+
+    <!-- JavaScript -->
+    <script src="/static/js/app.js"></script>
+</body>
+</html>
+                                <p id="truncated-prompt" class="text-sm text-gray-400 truncate"></p>
+                                <p id="generation-time" class="text-xs text-gray-500 mt-1"></p>
+                            </div>
+                            <div class="flex space-x-2">
+                                <button 
+                                    id="download-btn" class="flex items-center space-x-2 bg-gray-700 hover:bg-gray-600 text-white px-4 py-2 rounded-lg transition-colors">
+                                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+                                        </svg>
+                                        <span>Download</span>
+                                    </button>
+                                    <button id="quote-btn" class="flex items-center space-x-2 bg-gray-700 hover:bg-gray-600 text-white px-4 py-2 rounded-lg transition-colors">
+                                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                                        </svg>
+                                        <span>Generate Quote</span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="mt-12 text-center text-gray-500 text-sm">
+            <p>Decor AI Studio &copy; 2023 - Powered by FastAPI and Stable Diffusion</p>
+        </footer>
+    </div>
+
+    <!-- JavaScript -->
+    <script src="/static/js/app.js"></script>
+</body>
+</html>
+                                <p id="truncated-prompt" class="text-sm text-gray-400 truncate"></p>
+                                <p id="generation-time" class="text-xs text-gray-500 mt-1"></p>
+                            </div>
+                            <div class="flex space-x-2">
+                                <button 
+                                    id="download-btn" class="flex items-center space-x-2 bg-gray-700 hover:bg-gray-600 text-white px-4 py-2 rounded-lg transition-colors">
+                                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+                                        </svg>
+                                        <span>Download</span>
+                                    </button>
+                                    <button id="quote-btn" class="flex items-center space-x-2 bg-gray-700 hover:bg-gray-600 text-white px-4 py-2 rounded-lg transition-colors">
+                                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                                        </svg>
+                                        <span>Generate Quote</span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="mt-12 text-center text-gray-500 text-sm">
+            <p>Decor AI Studio &copy; 2023 - Powered by FastAPI and Stable Diffusion</p>
+        </footer>
+    </div>
+
+    <!-- JavaScript -->
+    <script src="/static/js/app.js"></script>
+</body>
+</html>
+                                <p id="truncated-prompt" class="text-sm text-gray-400 truncate"></p>
+                                <p id="generation-time" class="text-xs text-gray-500 mt-1"></p>
+                            </div>
+                            <div class="flex space-x-2">
+                                <button 
+                                    id="download-btn" class="flex items-center space-x-2 bg-gray-700 hover:bg-gray-600 text-white px-4 py-2 rounded-lg transition-colors">
+                                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+                                        </svg>
+                                        <span>Download</span>
+                                    </button>
+                                    <button id="quote-btn" class="flex items-center space-x-2 bg-gray-700 hover:bg-gray-600 text-white px-4 py-2 rounded-lg transition-colors">
+                                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                                        </svg>
+                                        <span>Generate Quote</span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="mt-12 text-center text-gray-500 text-sm">
+            <p>Decor AI Studio &copy; 2023 - Powered by FastAPI and Stable Diffusion</p>
+        </footer>
+    </div>
+
+    <!-- JavaScript -->
+    <script src="/static/js/app.js"></script>
+</body>
+</html>
+                                <p id="truncated-prompt" class="text-sm text-gray-400 truncate"></p>
+                                <p id="generation-time" class="text-xs text-gray-500 mt-1"></p>
+                            </div>
+                            <div class="flex space-x-2">
+                                <button 
+                                    id="download-btn" class="flex items-center space-x-2 bg-gray-700 hover:bg-gray-600 text-white px-4 py-2 rounded-lg transition-colors">
+                                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+                                        </svg>
+                                        <span>Download</span>
+                                    </button>
+                                    <button id="quote-btn" class="flex items-center space-x-2 bg-gray-700 hover:bg-gray-600 text-white px-4 py-2 rounded-lg transition-colors">
+                                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                                        </svg>
+                                        <span>Generate Quote</span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="mt-12 text-center text-gray-500 text-sm">
+            <p>Decor AI Studio &copy; 2023 - Powered by FastAPI and Stable Diffusion</p>
+        </footer>
+    </div>
+
+    <!-- JavaScript -->
+    <script src="/static/js/app.js"></script>
+</body>
+</html>
+                                <p id="truncated-prompt" class="text-sm text-gray-400 truncate"></p>
+                                <p id="generation-time" class="text-xs text-gray-500 mt-1"></p>
+                            </div>
+                            <div class="flex space-x-2">
+                                <button 
+                                    id="download-btn" class="flex items-center space-x-2 bg-gray-700 hover:bg-gray-600 text-white px-4 py-2 rounded-lg transition-colors">
+                                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+                                        </svg>
+                                        <span>Download</span>
+                                    </button>
+                                    <button id="quote-btn" class="flex items-center space-x-2 bg-gray-700 hover:bg-gray-600 text-white px-4 py-2 rounded-lg transition-colors">
+                                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                                        </svg>
+                                        <span>Generate Quote</span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="mt-12 text-center text-gray-500 text-sm">
+            <p>Decor AI Studio &copy; 2023 - Powered by FastAPI and Stable Diffusion</p>
+        </footer>
+    </div>
+
+    <!-- JavaScript -->
+    <script src="/static/js/app.js"></script>
+</body>
+</html>
+                                <p id="truncated-prompt" class="text-sm text-gray-400 truncate"></p>
+                                <p id="generation-time" class="text-xs text-gray-500 mt-1"></p>
+                            </div>
+                            <div class="flex space-x-2">
+                                <button 
+                                    id="download-btn" class="flex items-center space-x-2 bg-gray-700 hover:bg-gray-600 text-white px-4 py-2 rounded-lg transition-colors">
+                                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+                                        </svg>
+                                        <span>Download</span>
+                                    </button>
+                                    <button id="quote-btn" class="flex items-center space-x-2 bg-gray-700 hover:bg-gray-600 text-white px-4 py-2 rounded-lg transition-colors">
+                                        <svg xmlns=

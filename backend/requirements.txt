@@ -1,0 +1,20 @@
+# Backend dependencies
+fastapi==0.104.1
+uvicorn==0.24.0
+python-multipart==0.0.6
+python-dotenv==1.0.0
+requests==2.31.0
+pydantic==2.4.2
+torch==2.0.1
+torchvision==0.15.2
+diffusers==0.21.4
+transformers==4.34.0
+safetensors==0.3.2
+accelerator==0.23.0
+xformers==0.0.21
+reportlab==4.0.4
+pillow==10.0.1
+numpy==1.25.2
+starlette==0.27.0
+aiofiles==23.2.1
+python-jose==3.3.0

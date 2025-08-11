@@ -1,0 +1,2 @@
+# Root requirements file that installs backend dependencies
+-r backend/requirements.txt
